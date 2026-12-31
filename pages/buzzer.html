@@ -119,7 +119,7 @@ fieldset label{display:flex;align-items:center;min-height:40px}
 .avatar{display:grid;place-items:center;flex:none;background:#38425e;border-radius:15px;width:48px;height:48px;padding:8px}
 .avatar svg{display:block;width:100%;height:auto}
 .sound .avatar{background:none;width:34px;height:34px;padding:0}
-.joinFoot{position:sticky;bottom:0;background:var(--surface);padding:4px 0 9px}
+.joinFoot{padding:4px 0 9px}
 .joinFoot p:empty{margin:10px 0 0}
 .heading{padding:25px 0}
 .heading>div:first-child{display:flex;gap:18px;align-items:center}
@@ -145,7 +145,7 @@ fieldset label{display:flex;align-items:center;min-height:40px}
 .facts{justify-content:center;gap:13px 22px;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
 .facts span{display:inline-flex;align-items:center;gap:6px}
 .facts .i{height:18px;width:18px}
-.facts span:nth-child(2) svg{color:var(--mint)}
+.facts span:nth-last-child(2) svg{color:var(--mint)}
 .facts span:last-child svg{color:var(--red)}
 .lobby>.wide{margin-top:25px}
 .board{padding:26px;display:flex;flex-direction:column}
@@ -336,15 +336,369 @@ td:last-child{color:var(--sun);font-weight:800}
   .home .intro p{margin-block:18px 20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* A compact host desk and the personalised invitation */
+.brand small{font-size:.77rem;line-height:1.3;letter-spacing:.015em;font-weight:530;margin:4px 0 0 1px}
+.brand small b{color:#e2e7fb;font-weight:690}
+.brand>svg{align-self:flex-start;margin-top:-3px}
+.seasonal{color:var(--sun);padding:4px 0;margin-top:19px;font-size:1.04rem;gap:8px}
+.seasonal:after{content:'›';font-size:1.4rem;line-height:1}
+.home .intro p{max-width:455px}
+body.party{background:radial-gradient(ellipse at 50% 12%,#302652 0,transparent 71%),#101427}
+.party .brand span,.party .eyebrow,.party .roomcode,.party .codeSmall{color:#ffdc88}
+.party .primary{background:#ffdb89;box-shadow:0 4px 0 #c88d48}
+.party .panel{border-color:#494066;background:#201e39}
+.party .stage:not(.finish) .facts{border-color:#463e61}
+.party .row{border-color:#423958}
+.party .stage .signal:not(.live):not(.miss){background:#393254}
+.preset{display:grid;place-items:center;min-height:calc(95svh - 96px);padding-bottom:36px}
+.partyCard{position:relative;isolation:isolate;text-align:center;padding:clamp(34px,5vw,68px) 25px 44px;width:min(760px,100%);overflow:hidden}
+.party .partyCard{background:radial-gradient(ellipse at 50% 0%,#423362,#211f40 65%,#211e36);border-color:#615182}
+.sky{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;border-radius:inherit}
+.sky svg{width:100%;height:auto;display:block}
+.stamp{display:flex;justify-content:center;align-items:center;color:#ffdd91;gap:8px;letter-spacing:.1em;font-size:.95rem;font-weight:740;text-transform:uppercase}
+.partyCard h1{font-size:clamp(2.4rem,5.4vw,4.35rem);line-height:1;margin:24px auto 16px;max-width:510px;letter-spacing:-.043em;text-wrap:balance}
+.dedication{font-size:clamp(1.05rem,2vw,1.35rem);color:#e7dcff;text-wrap:balance;overflow-wrap:anywhere}
+.partyFacts{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px 0;max-width:96%;margin:36px auto 12px;color:#ffe1a1}
+.partyFacts span{font-size:1.12rem;font-weight:690;padding:0 18px}
+.partyFacts span+span{border-left:1px solid #676388}
+.ruleLine{font-size:1rem;color:#c2bfdb}
+.partyCard .bar{margin:34px 0 28px}
+.partyCard>small{max-width:385px;margin:auto}
+.occasion{position:relative;isolation:isolate;display:grid;place-items:center;margin:0 auto 21px;text-align:center;gap:4px;width:100%;overflow-wrap:anywhere;line-height:1.15}
+.occasion strong{font-size:1.48rem;letter-spacing:-.025em;text-wrap:balance}
+.occasion span:not(.sky){color:var(--muted);font-size:1.02rem;line-height:1.3;text-wrap:balance}
+.party .occasion strong{color:#ffdc88}
+.occasion .sky{inset:-5px -5px;opacity:.86;mask-image:linear-gradient(to right,#000 0%,#000 7%,transparent 15%,transparent 85%,#000 93%,#000 100%)}
+.occasion .sky svg{width:100%;height:100%;object-fit:cover}
+.occasion:has(.sky){padding:4px 14%}
+.occasion.short{padding:0 6%;margin:0 auto 6px}
+.occasion.short strong{font-size:1.1rem}
+.occasion.short .sky{display:none}
+.finish .occasion{margin-bottom:24px}
+.finish .medal{margin-bottom:10px}
+.finish h1{margin-top:8px}
+.results{max-width:510px;margin-top:5svh}
+.results .finish small{margin-top:24px}
+.configure{width:min(535px,calc(100% - 24px));padding:25px 28px;max-height:94svh}
+.configure .dialogHeader{margin-bottom:14px}
+.configure .stack{margin:0 0 12px;gap:6px;grid-template-columns:1fr auto;align-items:center}
+.configure .stack input{grid-column:1/-1;min-width:0;font-size:1.04rem;min-height:46px;padding:9px 12px}
+.configure .stack small{font-weight:500;font-size:.84rem}
+.configure .numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:17px 0}
+.configure .number{display:flex;flex-direction:column;align-items:flex-start;margin:0}
+.configure .number input{width:100%;font-size:1.2rem;font-weight:680;min-height:49px}
+.configure .number input::placeholder{font-size:1rem;font-weight:500}
+.switcher{display:flex;align-items:center;gap:5px;margin:14px 0}
+.switcher legend{float:left;padding:10px 0;font-size:1rem;width:23%;margin-bottom:0}
+.switcher label{flex:1;display:grid;grid-template-columns:1fr;position:relative}
+.switcher span{padding:10px 4px;border-radius:11px;text-align:center;border:1px solid #485374;color:#c8cfe4;line-height:1.25;font-weight:620}
+.switcher input{position:absolute;opacity:0}
+.switcher input:checked+span{color:#ffda80;background:#443939;border-color:#dda94c}
+.switcher input:focus-visible+span{outline:2px solid white}
+.scoring{border-block:1px solid var(--border);margin:3px 0 19px}
+.scoring summary{font-weight:690;padding:15px 0;cursor:pointer}
+.scoring summary span{float:right;color:var(--muted);font-weight:560}
+.scoring[open] summary{color:var(--sun)}
+.scoring .numbers{grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 15px}
+.retry{margin:15px 0}
+.saveRules{text-align:center}
+.saveRules button.plain{margin:9px auto 0}
+.saveRules small{margin:0 auto;font-size:.86rem;max-width:375px}
+#setupLink{width:100%;margin-top:10px}
+.answerName{display:flex;align-items:center;gap:14px;max-width:100%;justify-content:center}
+.answerName h1{min-width:0}
+.answerName .avatar{height:60px;width:60px}
+.host .heading>div:first-child{min-width:0}
+.heading>.bar{flex:none}
+.heading .state{flex:none}
+.host .heading h2{min-width:0;text-wrap:balance;font-size:clamp(1.5rem,3vw,2.1rem)}
+progress{appearance:none;display:block;height:5px;border:none;border-radius:6px;width:min(96%,230px);overflow:hidden;margin:10px auto 0;background:#404765;color:var(--sun)}
+progress::-webkit-progress-bar{background:#404765}
+progress::-webkit-progress-value{background:var(--sun)}
+progress::-moz-progress-bar{background:var(--sun)}
+.pad .occasionTitle{width:100%}
+.pad .occasion:not(.short){margin-bottom:19px}
+.pad .occasion.short strong{font-weight:610;color:var(--muted)}
+.pad .puck.missed{background:#512c40;border-color:#9c535a;color:#ffb6a8}
+.pad p{max-width:100%;text-wrap:balance}
+
+@media(min-width:831px){
+  body:has(.host,.center) header{height:72px}
+  .host .heading{padding:8px 0 18px}
+  .host .lobby,.host .stage{padding:26px 30px}
+  .host .stage{min-height:490px}
+  .host .stage .focus{padding:18px 0}
+  .host .stage p{margin:9px 0 17px}
+  .host .stage .facts{padding-top:15px}
+  .host .stage .track{margin:15px auto 17px}
+  .host .lobby>.wide{margin-top:17px}
+  .host .divider{margin:22px 0 18px}
+  .host .lobby>small{margin-top:17px}
+  .host .bottom{padding:9px 0 12px}
+  .choose{padding:22px 26px 12px}
+  .choose .stack{margin:12px 0}
+  .choose .sound{min-height:66px;padding:6px 1px;gap:3px}
+  .choose .sound .avatar{width:30px;height:30px}
+}
+@media(min-width:831px) and (max-height:760px){
+  .host .stage,.host .lobby{min-height:455px;padding:22px 25px}
+  .host .board{min-height:455px;padding:22px}
+  .host .lobby .qr{width:min(41%,202px)}
+  .host .stage .focus{padding:11px 0}
+  .host .stage .subbar{margin-top:11px}
+  .host .stage .ruling .big{min-height:55px;padding:14px 22px}
+  .host .stage h1{font-size:clamp(1.9rem,3.8vw,3rem)}
+  .host .stage .signal{margin-bottom:17px}
+  .host .stage .face .avatar{margin-bottom:10px}
+  .host .stage .facts{padding-top:13px}
+  .host .row{padding-block:10px}
+  .choose .occasion{margin-bottom:10px}
+  .choose .sound{min-height:60px;padding:4px}
+  .choose .soundGrid{gap:7px}
+  .choose .big{min-height:52px;padding-block:12px}
+  .configure{padding-block:18px}
+  .configure .stack{margin-bottom:8px}
+  .configure .numbers{margin:10px 0}
+  .configure .scoring{margin-bottom:14px}
+  .configure .primary{min-height:50px;padding:12px}
+}
+@media(max-width:830px){
+  .host .heading{padding-top:6px}
+  .stage .focus{padding:19px 0}
+  .stage .signal{margin-bottom:14px;width:58px;height:58px;border-radius:18px}
+  .stage .signal .i{height:34px;width:34px}
+  .answerName .avatar{width:48px;height:48px}
+  .stage h1{font-size:2rem}
+  .partyCard h1{max-width:67%}
+  .hero .intro p{max-width:340px}
+}
+@media(max-width:735px){
+  .brand small{font-size:.72rem;margin-top:3px}
+  .brand>svg{margin-top:-2px}
+  .seasonal{margin:6px auto 0;font-size:1rem}
+  .home .intro p{font-size:1.04rem;margin:20px auto}
+  .home .hero{padding-block:5px 16px;gap:17px}
+  .home .demo{width:min(63vw,28svh,240px)}
+  .preset{min-height:calc(100svh - 80px);padding:14px 0 26px}
+  .partyCard{padding:40px 18px 28px}
+  .partyCard .sky{height:130px}
+  .partyCard .sky svg{height:auto;width:100%}
+  .partyCard .stamp{margin:2px auto 0;font-size:.85rem}
+  .partyCard h1{max-width:100%;font-size:clamp(2.36rem,10vw,3.35rem);margin:38px auto 13px}
+  .partyCard .dedication{font-size:1.10rem;line-height:1.5}
+  .partyCard .bar{display:grid;grid-template-columns:minmax(0,1fr);margin:24px 0}
+  .partyCard .light{min-height:50px;padding:12px}
+  .partyFacts{margin-top:26px;gap:6px 0}
+  .partyFacts span{font-size:1rem;padding:0 10px}
+  .partyFacts span:last-child{flex-basis:100%;border:0}
+  .ruleLine{font-size:.9rem}
+  .occasion strong{font-size:1.27rem}
+  .occasion span:not(.sky){font-size:.94rem}
+  .occasion,.choose .occasion{margin-bottom:13px}
+  .lobby .occasion{padding-bottom:17px;border-bottom:1px solid #494066;margin-bottom:16px}
+  .pad{gap:clamp(24px,4svh,32px);padding:20px 0 24px;min-height:calc(100svh - 160px)}
+  .player .pad .occasion strong{font-size:1.16rem}
+  .player .pad .occasion.short strong{font-size:1.04rem}
+  .pad .eyebrow{font-size:.93rem}
+  .pad p{font-size:1.1rem}
+  .identity h2{font-size:1.3rem}
+  .stage .facts{padding-top:12px}
+  .stage .bar.ruling{display:grid;grid-template-columns:1fr 1fr}
+  .stage .bar.ruling button{padding:11px 6px;font-size:1rem;gap:4px}
+  .stage .subbar{gap:0 12px}
+  .subbar button{font-size:.97rem}
+  .configure{padding:20px}
+  .configure .numbers{gap:9px}
+}
+@media(max-width:520px) {
+  .host .heading>div:first-child{display:flex;align-items:center;gap:11px}
+  .host .heading h2{font-size:1.34rem}
+  .host .heading{gap:10px}
+  .host .lobby{padding:20px}
+  .host .invite:not(.large){gap:13px}
+  .host .invite:not(.large) .qr{width:min(56%,168px)}
+  .host .lobby .hint{font-size:.92rem}
+  .host .lobby .wide{margin-top:15px}
+  .host .lobby>small{font-size:.87rem;margin-top:14px}
+  .host .divider{margin-block:17px 12px}
+  .host .stage{padding-block:18px}
+  .configure .stack{font-size:.94rem}
+  .configure .stack small{font-size:.8rem}
+  .configure .number input{padding:8px 3px}
+  .configure .number input::placeholder{font-size:.92rem}
+  .configure .stack:not(.number){display:block}
+  .configure .stack input{display:block;margin-top:5px}
+  .configure .stack small{font-weight:500}
+  .configure .stack:not(.number) small{display:inline;margin-left:5px}
+  .configure .numbers{margin:14px 0}
+  .configure .number{gap:3px}
+  .choose .occasion{padding:0 10% 12px;border-bottom:1px solid var(--border)}
+  .choose .stack{margin-block:12px}
+  .choose .sound{min-height:60px}
+}
+@media(max-width:380px) {
+  .configure{padding-inline:13px}
+  .configure label strong{font-size:.88rem}
+  .configure .stack:not(.number) small{display:block;margin:0}
+  body:has(.host) .brand{font-size:1.1rem}
+  body:has(.host) .brand svg{width:20px;height:22px}
+  body:has(.host) nav{gap:3px}
+  body:has(.host) nav .plain{font-size:.88rem}
+  body:has(.host) nav .plain .i{display:none}
+  .stage .bar.ruling button .i{display:none}
+  .host .invite:not(.large) .qr{width:148px}
+  .choose .sound{min-height:57px}
+  .choose .occasion{padding-inline:4%}
+}
+@media(max-height:650px) and (max-width:735px){
+  .hero .demo{width:min(51vw,24svh,165px)}
+  .hero .choices button.big{min-height:49px;padding-block:12px}
+  .hero .choices{gap:10px}
+  .home .intro p{margin-block:14px}
+  .home .hero{gap:9px}
+  .pad{min-height:calc(100svh - 140px);gap:19px;padding-block:12px 22px}
+  .pad .puck{width:min(65vw,37svh)}
+  .pad .puck:not(.armed){font-size:1.7rem}
+  .pad p{font-size:1rem}
+  .player .avatar{width:40px;height:40px}
+  .pad .occasion:not(.short){margin-bottom:10px}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .player:not(.results) .pad{min-height:100svh;gap:14px}
+  .player:not(.results) .puck{width:min(49svh,32vw);font-size:1.45rem}
+  .player:not(.results) .puck.armed{font-size:2.1rem}
+  .player:not(.results) .pad .occasion{display:none}
+  .player:not(.results) .pad p{font-size:.97rem}
+  .player.results{display:block;margin:16px auto}
+}
+
+@media(min-width:831px) and (max-width:1070px){
+  .host .lobby{padding-inline:19px}
+  .host .invite .qr{width:39%}
+  .host .invite .light{padding-inline:9px}
+  .host .invite .light .i{display:none}
+  .host .invite .bar{gap:7px}
+}
+@media(min-width:736px) and (max-height:755px){
+  .home .hero{min-height:calc(100svh - 96px);padding-top:10px;padding-bottom:24px}
+  .home h1{font-size:clamp(4.5rem,7.7vw,6.45rem)}
+  .home .intro p{margin-block:30px 25px}
+  .host .heading{padding-top:4px;padding-bottom:14px}
+  .host .lobby>.wide{margin-top:13px}
+  .host .lobby .occasion{margin-bottom:13px}
+  .host .lobby .divider{margin:16px 0}
+}
+@media(max-width:735px){
+  .host .invite .bar{justify-content:center}
+  .host .invite .roomcode{margin:8px 0 11px}
+}
+@media(max-width:380px){
+  .partyCard{padding:25px 14px 20px}
+  .partyCard h1{font-size:2.1rem;margin:25px auto 12px}
+  .partyCard .bar{margin-block:16px}
+  .partyCard .bar button{min-height:48px;padding-block:12px}
+  .partyCard .dedication{font-size:1rem}
+  .partyCard small{font-size:.85rem}
+  .partyCard .partyFacts{margin-top:14px}
+}
 
 </style>
 </head>
 <body>
-<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="#ffce55" stroke="#ffce55" stroke-linejoin="round" stroke-width="3" d="M22 3 5 23l13-1-3 15 20-23-15 2Z"/></svg>Quick<span>Buzz</span></div>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="#ffce55" stroke="#ffce55" stroke-linejoin="round" stroke-width="3" d="M22 3 5 23l13-1-3 15 20-23-15 2Z"/></svg><div>Quick<span>Buzz</span><small>Made by <b>Aalling</b></small></div></div>
 <nav id="menu" aria-label="Game tools"></nav></header>
 <main id="app"><noscript>Enable JavaScript to play QuickBuzz.</noscript></main>
 <div id="toast" role="status" hidden></div>
 <dialog id="modal" aria-labelledby="modal-heading"></dialog>
+<template id="fireworks">
+<svg viewBox="0 0 760 220" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round">
+<g stroke="#ffd262" stroke-width="2.6">
+<path d="M94.0 47.5L94.0 14.9M94.0 1.3l0 .8"/>
+<path d="M100.4 56.2L107.8 33.5M110.9 24.1l0 .8"/>
+<path d="M110.8 52.9L129.9 26.6M137.9 15.6l0 .8"/>
+<path d="M110.9 63.7L130.1 49.7M138.2 43.9l0 .8"/>
+<path d="M121.1 67.2L152.1 57.1M165.0 52.9l0 .8"/>
+<path d="M114.8 76.0L138.7 76.0M148.6 76.0l0 .8"/>
+<path d="M121.1 84.8L152.1 94.9M165.0 99.1l0 .8"/>
+<path d="M110.9 88.3L130.1 102.3M138.2 108.1l0 .8"/>
+<path d="M110.8 99.1L129.9 125.4M137.9 136.4l0 .8"/>
+<path d="M100.4 95.8L107.8 118.5M110.9 127.9l0 .8"/>
+<path d="M94.0 104.5L94.0 137.1M94.0 150.7l0 .8"/>
+<path d="M87.6 95.8L80.2 118.5M77.1 127.9l0 .8"/>
+<path d="M77.2 99.1L58.1 125.4M50.1 136.4l0 .8"/>
+<path d="M77.1 88.3L57.9 102.3M49.8 108.1l0 .8"/>
+<path d="M66.9 84.8L35.9 94.9M23.0 99.1l0 .8"/>
+<path d="M73.2 76.0L49.3 76.0M39.4 76.0l0 .8"/>
+<path d="M66.9 67.2L35.9 57.1M23.0 52.9l0 .8"/>
+<path d="M77.1 63.7L57.9 49.7M49.8 43.9l0 .8"/>
+<path d="M77.2 52.9L58.1 26.6M50.1 15.6l0 .8"/>
+<path d="M87.6 56.2L80.2 33.5M77.1 24.1l0 .8"/>
+</g>
+<g stroke="#a69bff" stroke-width="2.6">
+<path d="M664.0 89.0L664.0 52.4M664.0 37.1l0 .8"/>
+<path d="M670.6 98.5L678.1 72.8M681.3 62.1l0 .8"/>
+<path d="M681.3 94.1L701.1 63.3M709.4 50.4l0 .8"/>
+<path d="M681.7 105.7L701.9 88.1M710.4 80.8l0 .8"/>
+<path d="M693.1 107.7L726.4 92.5M740.3 86.2l0 .8"/>
+<path d="M687.2 117.7L713.7 113.9M724.7 112.3l0 .8"/>
+<path d="M695.7 125.6L731.9 130.8M747.0 132.9l0 .8"/>
+<path d="M685.3 130.7L709.6 141.8M719.8 146.5l0 .8"/>
+<path d="M688.2 142.0L715.9 165.9M727.4 175.9l0 .8"/>
+<path d="M676.7 140.7L691.1 163.2M697.2 172.6l0 .8"/>
+<path d="M673.0 151.7L683.3 186.9M687.6 201.5l0 .8"/>
+<path d="M664.0 144.4L664.0 171.2M664.0 182.3l0 .8"/>
+<path d="M655.0 151.7L644.7 186.9M640.4 201.5l0 .8"/>
+<path d="M651.3 140.7L636.9 163.2M630.8 172.6l0 .8"/>
+<path d="M639.8 142.0L612.1 165.9M600.6 175.9l0 .8"/>
+<path d="M642.7 130.7L618.4 141.8M608.2 146.5l0 .8"/>
+<path d="M632.3 125.6L596.1 130.8M581.0 132.9l0 .8"/>
+<path d="M640.8 117.7L614.3 113.9M603.3 112.3l0 .8"/>
+<path d="M634.9 107.7L601.6 92.5M587.7 86.2l0 .8"/>
+<path d="M646.3 105.7L626.1 88.1M617.6 80.8l0 .8"/>
+<path d="M646.7 94.1L626.9 63.3M618.6 50.4l0 .8"/>
+<path d="M657.4 98.5L649.9 72.8M646.7 62.1l0 .8"/>
+</g>
+<g stroke="#72eac6" stroke-width="2.6">
+<path d="M574.0 11.8L574.0 -7.8M574.0 -16.0l0 .8"/>
+<path d="M579.5 17.7L585.7 4.7M588.3 -0.7l0 .8"/>
+<path d="M587.4 18.3L602.8 6.0M609.2 0.9l0 .8"/>
+<path d="M586.3 26.2L600.3 23.0M606.1 21.7l0 .8"/>
+<path d="M590.8 32.8L609.9 37.2M617.9 39.0l0 .8"/>
+<path d="M583.8 36.8L595.1 45.8M599.7 49.5l0 .8"/>
+<path d="M581.5 44.5L590.0 62.2M593.5 69.6l0 .8"/>
+<path d="M574.0 41.6L574.0 55.9M574.0 61.9l0 .8"/>
+<path d="M566.5 44.5L558.0 62.2M554.5 69.6l0 .8"/>
+<path d="M564.2 36.8L552.9 45.8M548.3 49.5l0 .8"/>
+<path d="M557.2 32.8L538.1 37.2M530.1 39.0l0 .8"/>
+<path d="M561.7 26.2L547.7 23.0M541.9 21.7l0 .8"/>
+<path d="M560.6 18.3L545.2 6.0M538.8 0.9l0 .8"/>
+<path d="M568.5 17.7L562.3 4.7M559.7 -0.7l0 .8"/>
+</g>
+<g stroke="#f99e8e" stroke-width="2.6">
+<path d="M196.0 10.7L196.0 -4.5M196.0 -10.8l0 .8"/>
+<path d="M200.9 15.6L206.4 6.0M208.7 2.0l0 .8"/>
+<path d="M207.5 17.4L220.6 9.8M226.1 6.6l0 .8"/>
+<path d="M205.7 24.0L216.8 24.0M221.4 24.0l0 .8"/>
+<path d="M207.5 30.6L220.6 38.2M226.1 41.4l0 .8"/>
+<path d="M200.9 32.4L206.4 42.0M208.7 46.0l0 .8"/>
+<path d="M196.0 37.3L196.0 52.5M196.0 58.8l0 .8"/>
+<path d="M191.1 32.4L185.6 42.0M183.3 46.0l0 .8"/>
+<path d="M184.5 30.6L171.4 38.2M165.9 41.4l0 .8"/>
+<path d="M186.3 24.0L175.2 24.0M170.6 24.0l0 .8"/>
+<path d="M184.5 17.4L171.4 9.8M165.9 6.6l0 .8"/>
+<path d="M191.1 15.6L185.6 6.0M183.3 2.0l0 .8"/>
+</g>
+<path transform="translate(26 140) scale(0.9)" fill="#ffdb88" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12Z"/>
+<path transform="translate(134 169) scale(0.7)" fill="#ffdb88" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12Z"/>
+<path transform="translate(235 79) scale(0.6)" fill="#ffdb88" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12Z"/>
+<path transform="translate(58 17) scale(0.4)" fill="#ffdb88" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12Z"/>
+<path transform="translate(516 64) scale(0.55)" fill="#ffdb88" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12Z"/>
+<path transform="translate(712 36) scale(0.95)" fill="#ffdb88" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12Z"/>
+<path transform="translate(564 153) scale(0.65)" fill="#ffdb88" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12Z"/>
+<path transform="translate(636 56) scale(0.41)" fill="#ffdb88" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12Z"/>
+<path transform="translate(756 166) scale(0.48)" fill="#ffdb88" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12Z"/>
+</svg>
+</template>
 <template id="mascot">
 <svg class="art" viewBox="0 0 490 410" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -407,13 +761,17 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
    A window is a random ticket for exactly one opening of the buttons.
    No times, points, player IDs or outcomes are accepted from a team. */
 const randomID = () => crypto.randomUUID();
-const standard = { limit: 8, seconds: 10, points: 1, cost: 0, retry: false };
+const standard = {
+  title:'', greeting:'', theme:'classic', total:0,
+  limit:8, seconds:10, points:1, cost:0, retry:false
+};
 const cleanName = name => typeof name === 'string'
   ? name.normalize('NFKC').replace(/[\p{Cc}\p{Cf}]/gu,'').replace(/\s+/gu,' ').trim() : '';
 
 function newGame(settings) {
   return {
-    settings, stage: 'lobby', question: 0, locked: false, teams: [],
+    settings:{...standard,...settings}, stage:'lobby', question:0, locked:false, teams:[],
+    finalists:null,
     blocked: [], ticket: '', active: null, turns: [], undo: null
   };
 }
@@ -422,6 +780,7 @@ function joinGame(g, id, name, sound) {
   name = cleanName(name);
   if (g.teams.some(t => t.id === id)) return '';
   if (g.stage === 'end') return 'This quiz has finished.';
+  if (g.finalists) return 'The tie-break is in progress.';
   if (g.locked) return 'Joining is locked. Ask the host to unlock the room.';
   if (g.teams.length >= g.settings.limit) return 'Room full. Ask the host to increase the team limit.';
   if (!name || name.length > 24) return 'Enter a team name of up to 24 characters.';
@@ -432,8 +791,24 @@ function joinGame(g, id, name, sound) {
   return '';
 }
 
-function nextQuestion(g) {
+function leaders(g) {
+  const top=Math.max(...g.teams.map(t=>t.score));
+  return g.teams.filter(t=>t.score===top);
+}
+function isFinal(g) {
+  return !!g.finalists || (g.settings.total>0 && g.question>=g.settings.total);
+}
+function eligible(g,id) {
+  return (!g.finalists || g.finalists.includes(id)) && !g.blocked.includes(id);
+}
+function nextQuestion(g, tie=false) {
   if (!g.teams.length || g.stage === 'end') return;
+  if (tie) {
+    const tied=leaders(g);
+    if (tied.length<2) return;
+    g.finalists=tied.map(t=>t.id);
+    g.locked=true;
+  } else if (isFinal(g)) return;
   if (!g.question) g.locked = true;
   g.question++;
   g.stage = 'ready';
@@ -445,7 +820,7 @@ function nextQuestion(g) {
 function openBuzzers(g, all = false, now = Date.now()) {
   if (!['ready','miss','open'].includes(g.stage)) return;
   if (all) g.blocked = [];
-  if (!g.teams.some(t => !g.blocked.includes(t.id))) return;
+  if (!g.teams.some(t => eligible(g,t.id))) return;
   g.ticket = randomID();
   g.opened = now;
   g.stage = 'open';
@@ -454,7 +829,7 @@ function openBuzzers(g, all = false, now = Date.now()) {
 }
 
 function acceptBuzz(g, id, ticket, now = Date.now()) {
-  if (g.stage !== 'open' || ticket !== g.ticket || !ticket || g.blocked.includes(id)) return false;
+  if (g.stage !== 'open' || ticket !== g.ticket || !ticket || !eligible(g,id)) return false;
   const team = g.teams.find(t => t.id === id);
   if (!team) return false;
   g.stage = 'answer';
@@ -496,11 +871,15 @@ function clockAction(g, action, now = Date.now()) {
   }
 }
 
+function changeScore(g,t,delta) {
+  t.score+=delta;
+  g.turns.push({question:g.question,name:t.name,result:'Manual adjustment',delta});
+}
 function judge(g, correct) {
   if (!['answer','expired'].includes(g.stage)) return;
   const t = g.teams.find(t => t.id === g.active.id);
-  const delta = correct ? g.settings.points : -g.settings.cost;
-  g.undo = {stage:g.stage, blocked:[...g.blocked], delta, correct, left:timeLeft(g)};
+  const delta = correct ? (g.finalists?1:g.settings.points) : g.finalists?0:-g.settings.cost;
+  g.undo = {stage:g.stage, blocked:[...g.blocked], delta, correct, left:timeLeft(g), index:g.turns.length};
   t.score += delta;
   if (correct) t.right++;
   else {
@@ -520,7 +899,7 @@ function undoRuling(g) {
   t.score -= u.delta;
   if (u.correct) t.right--;
   else t.missed--;
-  g.turns.pop();
+  g.turns.splice(u.index ?? g.turns.length-1,1);
   g.blocked = u.blocked;
   g.stage = u.stage;
   if (g.stage === 'answer') g.active.remaining = u.left;
@@ -530,14 +909,22 @@ function undoRuling(g) {
 // Whitelist a team's view. Never serialize the room or send an opponent's identity.
 function teamView(g, id, now = Date.now()) {
   const t = g.teams.find(t => t.id === id);
-  if (!t) return {type:'welcome', ended:g.stage === 'end', locked:g.locked,
+  const event=eventDetails(g.settings);
+  if (t && g.stage!=='lobby' && g.stage!=='end') event.greeting='';
+  if (!t) return {type:'welcome',event, ended:g.stage === 'end', locked:g.locked,
     full:g.teams.length >= g.settings.limit};
   const mine = g.active?.id === id;
-  const blocked = g.blocked.includes(id);
+  const blocked = !eligible(g,id);
   const state = {
-    type:'view', name:t.name, sound:t.sound, score:t.score, question:g.question,
+    type:'view', event, name:t.name, sound:t.sound, score:t.score, question:g.question,
+    tie:!!g.finalists, spectator:!!g.finalists && !g.finalists.includes(id),
     stage:g.stage, mine, blocked, ticket:g.stage === 'open' && !blocked ? g.ticket : ''
   };
+  if (g.stage==='end') {
+    state.place=1+g.teams.filter(other=>other.score>t.score).length;
+    state.shared=g.teams.some(other=>other!==t && other.score===t.score);
+  }
+  if (mine && g.undo) state.outcome=g.undo.delta;
   if (mine && g.stage === 'answer') {
     state.left = timeLeft(g, now);
     state.paused = g.active.remaining != null;
@@ -767,10 +1154,87 @@ class Room {
   }
 }
 
+/* Host templates carry settings only. A room always gets fresh keys and an
+   independent invitation when its host starts it. Party names stay out of
+   public site files and are only read from the URL fragment or host form. */
+const partyRules = {
+  ...standard, title:'New Year’s Eve 2026', greeting:'31 December · Let’s count down to 2027!',
+  theme:'fireworks', limit:4, total:12, seconds:15
+};
+function readSetup(fragment) {
+  const values = new URLSearchParams(fragment.replace(/^#/,''));
+  if (values.get('newyear')==='2026') {
+    const at = cleanName(values.get('at')).slice(0,40);
+    return {...partyRules, ...(at ? {greeting:'At '+at+'’s place · 31 December 2026'} : {})};
+  }
+  if (values.get('setup')!=='1') return null;
+  const settings={...standard};
+  for (const [k,min,max] of [['limit',1,32],['seconds',1,180],['points',0,100],['cost',0,100],['total',0,999]]) {
+    const v=Number(values.get(k));
+    if (values.has(k) && Number.isInteger(v) && v>=min && v<=max) settings[k]=v;
+  }
+  settings.title=cleanName(values.get('title')).slice(0,48);
+  settings.greeting=cleanName(values.get('greeting')).slice(0,80);
+  settings.theme=values.get('theme')==='fireworks'?'fireworks':'classic';
+  settings.retry=values.get('retry')==='true';
+  return settings;
+}
+function setupLink(settings) {
+  const values=new URLSearchParams({setup:'1'});
+  for (const k of Object.keys(standard)) {
+    if (settings[k]!=null && settings[k]!==standard[k]) values.set(k,String(settings[k]));
+  }
+  return location.href.split('#')[0]+'#'+values;
+}
+function eventDetails(s) {
+  return {
+    title:cleanName(s?.title).slice(0,48),
+    greeting:cleanName(s?.greeting).slice(0,80),
+    total:Number.isInteger(s?.total)&&s.total>0&&s.total<=999?s.total:0,
+    theme:s?.theme==='fireworks'?'fireworks':'classic'
+  };
+}
+function questionLabel(n,total,tie) {
+  return tie?'Tie-break · Q'+n:'Question '+n+(total?' of '+total:'');
+}
+function fireworks(){
+  return '<span class="sky" aria-hidden="true">'+$('fireworks').innerHTML+'</span>';
+}
+function setTheme(s) {
+  document.body.classList.toggle('party',s?.theme==='fireworks');
+}
+function eventBanner(s,compact=false) {
+  if (!s?.title && !s?.greeting) return '';
+  const theme=s.theme==='fireworks';
+  return `<div class="occasion ${compact?'short':''}">${theme?fireworks():''}
+    ${s.title?`<strong>${safe(s.title)}</strong>`:''}
+    ${!compact&&s.greeting?`<span>${safe(s.greeting)}</span>`:''}</div>`;
+}
+function introSetup(s) {
+  preset=s;
+  setTheme(s);
+  const title=s.title||'Your quiz';
+  const festive=s.theme==='fireworks';
+  const rules=[s.limit+' '+(s.limit===1?'team':'teams'),s.total?s.total+' '+(s.total===1?'question':'questions'):'Unlimited questions',s.seconds+'s to answer'];
+  view('preset',`<section class="partyCard panel">
+    ${festive?fireworks():''}
+    <div class="stamp">${icon(festive?'spark':'mic')} Game master</div>
+    <h1>${safe(title)}</h1>
+    ${s.greeting?`<p class="dedication">${safe(s.greeting)}</p>`:''}
+    <div class="partyFacts">${rules.map(r=>'<span>'+r+'</span>').join('')}</div>
+    <div class="ruleLine">+${s.points} for a correct answer · ${s.cost?'−'+s.cost+' for a miss':'No penalty for a miss'}</div>
+    <div class="bar">${act('createPreset','Create room','play','primary big')}${act('settings','Edit setup','settings','light big')}</div>
+    <small>Read your questions aloud. Share the QR code or team link once the room opens.</small>
+  </section>`,act('home','Home','','plain')+mini('help','How to play','help'));
+}
+let preset=null;
+
 const sounds = resources();
 const $ = id=>document.getElementById(id);
 const app = $('app'), modal = $('modal');
 const iconPaths = {
+  spark:'M12 2v3M5 5l2 2M2 12h3M5 19l2-2M12 19v3M17 17l2 2M19 12h3M17 7l2-2M12 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z',
+  arrow:'M4 12h16M14 6l6 6-6 6',
   mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6',
   team:'M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM1.5 20v-1a6 5 0 0 1 12 0v1M15 5a3.5 3.5 0 0 1 0 6.5M17 14.5q5 1 5 5.5',
   help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9.1 9a3 3 0 1 1 4.7 2.4Q12 12.5 12 14M12 17h.01',
@@ -832,11 +1296,13 @@ function confirmChoice(title,description,button,action) {
 }
 function howTo(){
   show('How to play',`<div class="guide">
-    ${info('Host a game','Set the answer time and scoring. Share the QR code or team link, then keep the host screen open with the volume up.')}
+    ${info('Make the game yours','Give your quiz a name and welcome message. Choose the answer time, scoring and number of questions. Leave the number blank for a game with no limit.')}
+    ${info('Invite your teams','Create a room and share its QR code or team link. A setup link starts a separate game with the same rules. Keep your host screen open with the volume up.')}
     ${info('Join with one phone per team','Choose a name and tap a sound to hear it. Use the same tab throughout the quiz.')}
     ${info('Ask aloud','Start the game and read the question. Open buzzers when everyone can answer. The first valid buzz to reach the host wins the turn.')}
     ${info('Make the call','Only the winning sound plays on the host. Judge the answer, offer another try or move on. At zero, the host decides if the answer was in time.')}
-    <small>Internet required. Rooms use the Metapage WebSocket relay. The host keeps scores in this tab. Each team receives only its own details. Network delay can affect close calls.</small>
+    ${info('Finish or break a tie','Choose Final scores after the last question. If scores are tied, you can give just the leaders another question. A correct answer wins one point and a miss costs nothing.')}
+    <small>Made by Aalling · Internet required. Rooms use the Metapage WebSocket relay. The host keeps scores in this tab. Each team receives only its own details. Network delay can affect close calls.</small>
     </div>${act('dismiss','Got it','check','primary wide foot')}`);
 }
 function enableAudio() {
@@ -879,11 +1345,12 @@ function home(){
   view('home',`<div class="hero">
     <div class="intro">
       <h1>Ready to<br><em>buzz?<svg aria-hidden="true" viewBox="0 0 300 24"><path d="M4 19Q108-4 293 10Q208 6 12 23Z" fill="currentColor"/></svg></em></h1>
-      <p>Run a live quiz or turn your phone into a team buzzer.</p>
+      <p>Host a quiz for any occasion. Give it a name, set the rules and invite your teams.</p>
       <div class="choices">
         ${act('settings','Host a game','mic','primary big')}
         ${act('joinCode','Join a game','team','big')}
       </div>
+      ${act('newYear','New Year’s Eve 2026','spark','plain seasonal')}
       ${saved && saved.stage!=='end'?act('resume','Resume '+formatCode(last),'retry','plain resume'):''}
     </div>
     <div class="sampler">
@@ -911,22 +1378,71 @@ function codeEntry(){
     <button class="primary wide">${icon('team')}Join room</button></form>`);
   modal.querySelector('input').focus();
 }
-function settings(){
-  const s=game?.settings||standard;
-  const field=(key,label,min,max,text)=>`<label class="spread setting"><span><strong>${label}</strong><small>${text}</small></span><input name="${key}" type="number" step="1" inputmode="numeric" min="${min}" max="${max}" value="${s[key]}" required></label>`;
-  show(game?'Game settings':'Host a game',`<form id="rules">
-    ${field('limit','Team limit',Math.max(1,game?.teams.length||0),32,'Up to 32 teams')}
-    ${field('seconds','Answer time',1,180,'Seconds after a buzz')}
-    ${field('points','Correct answer',0,100,'Points awarded')}
-    ${field('cost','Wrong answer',0,100,'Points deducted')}
-    <fieldset><legend>After a wrong answer</legend>
-     <label><input type="radio" name="retry" value="no" ${s.retry?'':'checked'}> Only teams that haven’t tried</label>
-     <label><input type="radio" name="retry" value="yes" ${s.retry?'checked':''}> Everyone can buzz again</label>
+function settings() {
+  const s=game?.settings||preset||standard;
+  const field=(key,label,min,max,text,value=s[key])=>`<label class="stack number">
+    <strong>${label}</strong><input type="number" step="1" inputmode="numeric" name="${key}" min="${min}" max="${max}"
+    ${key==='total'?'placeholder="No limit"':'required'} value="${value}"><small>${text}</small></label>`;
+  const choice=(key,value,label,selected)=>`<label>
+    <input type="radio" name="${key}" value="${value}" ${selected?'checked':''}><span>${label}</span></label>`;
+  show(game?'Game settings':preset?'Edit setup':'Host a game',`<form id="rules">
+    <label class="stack">What’s the occasion?
+      <input type="text" name="title" value="${safe(s.title||'')}" maxlength="48" placeholder="Give your quiz a name">
+    </label>
+    <label class="stack">Welcome message <small>Visible to teams</small>
+      <input type="text" name="greeting" value="${safe(s.greeting||'')}" maxlength="80" placeholder="Add a greeting, venue or date">
+    </label>
+    <fieldset class="switcher"><legend>Look</legend>
+      ${choice('theme','classic','Classic',s.theme!=='fireworks')}
+      ${choice('theme','fireworks','Fireworks',s.theme==='fireworks')}
     </fieldset>
-    <small>${game?'A running timer keeps its current duration.':'Keep this tab open. Teams can join by QR, link or code.'}</small>
-    <button class="primary wide foot">${icon(game?'check':'bolt')}${game?'Save settings':'Create room'}</button>
-  </form>`);
+    <div class="numbers">
+      ${field('limit','Team limit',Math.max(1,game?.teams.length||0),32,'Up to 32')}
+      ${field('seconds','Answer time',1,180,'Seconds')}
+      ${field('total','Questions',Math.max(1,game?.question||0),999,'Optional',s.total||'')}
+    </div>
+    <details class="scoring">
+      <summary>Scoring &amp; retries<span>+${s.points} / ${s.cost?'−'+s.cost:0}</span></summary>
+      <div class="numbers">
+        ${field('points','Correct answer',0,100,'Points awarded')}
+        ${field('cost','Wrong answer',0,100,'Points deducted')}
+      </div>
+      <fieldset class="retry"><legend>Who can buzz after a miss?</legend>
+        ${choice('retry','no','Only teams that haven’t tried',!s.retry)}
+        ${choice('retry','yes','Everyone can try again',s.retry)}
+      </fieldset>
+    </details>
+    <div class="saveRules">
+      <button class="primary wide big">${icon(game?'check':'bolt')}${game?'Save settings':'Create room'}</button>
+      ${act('copySetup','Copy reusable setup link','link','plain')}
+      <small>${game?'New times apply to the next timer.':'Your quiz name and welcome message are optional.'} A setup link creates a fresh game each time.</small>
+      <input aria-label="Reusable setup link" id="setupLink" hidden readonly>
+    </div>
+  </form>`,'configure');
 }
+function readRules(f) {
+  const data=new FormData(f);
+  const opts={retry:data.get('retry')==='yes',theme:data.get('theme')==='fireworks'?'fireworks':'classic'};
+  opts.title=cleanName(data.get('title')).slice(0,48);
+  opts.greeting=cleanName(data.get('greeting')).slice(0,80);
+  for (const k of ['limit','seconds','cost','points','total']) opts[k]=Number(data.get(k));
+  return opts;
+}
+function copySetup(){
+  const form=$('rules');
+  if (!form.reportValidity()) return;
+  const value=setupLink(readRules(form));
+  const result=$('setupLink');
+  result.hidden=false;
+  result.value=value;
+  result.select();
+  result.scrollIntoView({block:'nearest'});
+  navigator.clipboard?.writeText(value).then(()=>{
+    const button=form.querySelector('button[data-act=copySetup]');
+    button.textContent='Setup link copied';
+  }).catch(()=>{});
+}
+
 function networkStatus(status) {
   net=status;
   if (game) {
@@ -970,6 +1486,8 @@ async function hostGame(config, resumeCode) {
   code=await codeFor(local.pub);
   game=resumeCode?recall('game.'+code):newGame(config);
   if (!game || (resumeCode && code!==resumeCode)) return fatal('No saved game was found in this tab.');
+  game.settings={...standard,...game.settings};
+  muted=!!game.muted;
   save('slot.'+code,slot);
   save('last',code);
   // A restored host never accepts a tap sent before the reload.
@@ -1001,6 +1519,7 @@ function hostMessage(id,data,arrival) {
     const wasOnline=connected(id);
     seen.set(id,Date.now());
     if (data.type==='buzz' && acceptBuzz(game,id,data.ticket,arrival)) {
+      if (modal.open && !modal.classList.contains('configure')) modal.close();
       play(team.sound);
       changed();
       return;
@@ -1017,15 +1536,15 @@ function changed() {
 }
 function invite(large=false) {
   const full=game.teams.length>=game.settings.limit;
-  const label=game.locked?'Joining locked':full?'Room full':'Scan to join';
+  const label=game.locked?'Joining locked':full?'All teams in':'Scan to join';
   return `<div class="invite ${large?'large':''}">
-    <button class="qr" type="button" aria-label="Enlarge QR code" data-act="${large?'dismiss':'invite'}">${qr}</button>
-    <div><h2>${label}</h2><p class="hint">One phone per team</p>
+    <button class="qr" type="button" aria-label="${large?'Close QR code':'Enlarge QR code'}" data-act="${large?'dismiss':'invite'}">${qr}</button>
+    <div><h2>${label}</h2><p class="hint">${full?'Increase the limit in Settings.':game.locked?'Unlock to add a team.':'One phone per team'}</p>
     <div class="roomcode">${formatCode(code)}</div>
-    <div class="bar">${act('copy','Copy link','link','light')}${mini('lock',game.locked?'Unlock joining':'Lock joining',game.locked?'lock':'unlock')}</div></div></div>`;
+    <div class="bar">${act('copy','Copy team link','link','light')}${mini('lock',game.locked?'Unlock joining':'Lock joining',game.locked?'lock':'unlock')}</div></div></div>`;
 }
 function showInvite(){
-  show('Invite teams',invite(true)+`<label class="stack foot">Team link<input readonly id="link" value="${safe(url)}"></label>`);
+  show('Invite teams',eventBanner(game.settings,true)+invite(true)+`<label class="stack foot">Team link<input readonly id="link" value="${safe(url)}"></label>`);
 }
 function board() {
   const ranked=[...game.teams].sort((a,b)=>b.score-a.score);
@@ -1036,7 +1555,7 @@ function board() {
     ${ranked.map(t=>{
       const i=game.teams.indexOf(t);
       const turn=t.id===game.active?.id && ['expired','answer'].includes(game.stage);
-      let label=connected(t.id)?game.blocked.includes(t.id)?'Out this question':turn?'Answering':sounds[t.sound].label:'Offline';
+      let label=connected(t.id)?game.stage==='end'?sounds[t.sound].label:!eligible(game,t.id)?'Sitting out':turn?(game.stage==='expired'?'Time’s up':game.active.remaining!=null?'Paused':'Answering'):sounds[t.sound].label:'Offline';
       const n=safe(t.name);
       return `<div class="row ${turn?'active':''}">
         <button data-act="edit" data-i="${i}" class="teamName plain" title="Team details for ${n}">
@@ -1050,15 +1569,17 @@ function board() {
     </aside>`;
 }
 function summary() {
-  const s=game.settings;
+  const s=game.settings, tie=!!game.finalists;
   return `<div class="facts">
+    ${s.total&&game.stage==='lobby'?'<span>'+s.total+(s.total===1?' question':' questions')+'</span>':''}
     <span>${icon('time')}${s.seconds}s to answer</span>
-    <span>${icon('check')}+${s.points} right</span><span>${icon('close')}${s.cost?'−'+s.cost:0} wrong</span>
+    <span>${icon('check')}+${tie?1:s.points} right</span><span>${icon('close')}${!tie&&s.cost?'−'+s.cost:0} wrong</span>
     </div>`;
 }
 function controls(){
   const g=game, s=g.settings, stage=g.stage;
   if (stage==='lobby') return `<section class="panel lobby">
+      ${eventBanner(s)}
       ${invite()}
       <div class="divider"></div>
       ${summary()}
@@ -1067,58 +1588,65 @@ function controls(){
     </section>`;
   if (stage==='end') {
     const max=Math.max(...g.teams.map(t=>t.score));
-    const winners=g.teams.filter(t=>t.score===max);
-    return `<section class="panel stage"><div class="medal">${icon('trophy')}</div><span class="eyebrow">${winners.length>1?'Tied for first':'Winner'}</span>
+    const winners=leaders(g);
+    return `<section class="panel stage finish">${eventBanner(s)}<div class="medal">${icon('trophy')}</div><span class="eyebrow">${winners.length>1?'Tied for first':'Winner'}</span>
       <h1>${winners.map(t=>safe(t.name)).join(' &amp; ')||'Quiz finished'}</h1>
       <p>${winners.length?pointsLabel(max)+' · ':''}${g.question} ${g.question===1?'question':'questions'}</p>
-      <div class="bar">${act('again','Play again','retry','primary')}${act('home','Done')}</div></section>`;
+      <div class="bar">${winners.length>1?act('tie','Play tie-break','bolt','primary'):''}${act('again','Play again','retry',winners.length>1?'':'primary')}${act('home','Done')}</div></section>`;
   }
   const a=g.active, t=a && teamById(a.id);
   const activeName=t?safe(t.name):'';
-  const available=g.teams.filter(t=>connected(t.id)&&!g.blocked.includes(t.id)).length;
-  const next=act('next','Next question','',stage==='correct'?'primary big':'');
+  const available=g.teams.filter(t=>connected(t.id)&&eligible(g,t.id)).length;
+  const last=isFinal(g);
+  const tie=!!g.finalists;
+  const tied=leaders(g).length>1;
+  const cutoff=tie?1:s.points;
+  const next=act(last?'finish':'next',last?'Final scores':'Next question',last?'trophy':'arrow',stage==='correct'?'primary big':'light');
   let body;
   if (stage==='ready' || stage==='open') {
     const live=stage==='open';
     body=`<div class="signal ${live?'live':''}">${icon(live?'bolt':'mic')}</div>
-    <h1>${live?'Buzzers open':'Ask your question'}</h1>
-    <p>${live?'Waiting for the first buzz.':'Read it aloud, then open the buzzers.'}</p>
+    <h1>${live?'Buzzers open':tie?'Tie-break question':'Ask your question'}</h1>
+    <p>${!available?'No eligible teams online.':live?'Waiting for the first buzz.':tie?'Only the tied leaders can buzz. One point wins.':'Read it aloud, then open the buzzers.'}</p>
     <div class="bar">${live?act('hold','Close buzzers','lock'):act('open','Open buzzers','bolt','primary big',available?'':'disabled')}</div>
-    ${g.blocked.length?act('all','Let everyone try again','retry','plain'):''}
-    <div class="subbar">${act('skip','Skip question','','plain')}</div>`;
+    ${g.blocked.length?act('all',tie?'Let all finalists try again':'Let everyone try again','retry','plain'):''}
+    <div class="subbar">${last?act('finish','Finish without awarding points','','plain'):act('skip','Skip question','','plain')}</div>`;
   } else if (stage==='answer' || stage==='expired'){
     const stop=stage==='expired';
-    body=`<div class="face">${badge(t.sound)}</div>
-      <h1>${activeName}</h1><p>${stop?'Time’s up · Judge the answer':a.remaining!==null?'Timer paused':'First buzz in '+reaction(a.reaction)}</p>
+    body=`<div class="answerName">${badge(t.sound)}<h1>${activeName}</h1></div><p>${stop?'Time’s up · Judge the answer':a.remaining!==null?'Timer paused':'First buzz in '+reaction(a.reaction)}</p>
       <div class="clockRow">${!stop?mini('pause',a.remaining===null?'Pause timer':'Resume timer',a.remaining===null?'pause':'play'):''}
         <span class="clock" id="clock">0</span>${act('extend','+5s','','light')}</div>
       <div class="track"><div id="fill"></div></div>
-      <div class="bar ruling">${act('wrong','Wrong'+(s.cost?' −'+s.cost:''),'close','bad big')}${act('yes','Correct +'+s.points,'check','good big')}</div>
+      <div class="bar ruling">${act('wrong','Wrong'+(!tie&&s.cost?' −'+s.cost:''),'close','bad big')}${act('yes','Correct +'+cutoff,'check','good big')}</div>
       <div class="subbar">${act('retry','Restart timer','retry','plain')}${act('pass','Pass without penalty','','plain')}</div>`;
   } else if (stage==='miss'){
     body=`<span class="signal miss">${icon('close')}</span>
-      <h1>${activeName}</h1><p>${g.undo?'Wrong answer'+(g.undo.delta?' · '+pointsLabel(g.undo.delta):''):'Passed'} · ${available?available+' eligible online':'No eligible teams online'}</p>
-      <div class="bar">${available?act('open',g.blocked.length?'Other teams':'Reopen buzzers','bolt','primary big'):''}
-      ${g.blocked.length?act('all','Everyone again','retry',available?'':'primary big'):''}
+      <h1>${activeName}</h1><p>${g.undo?(g.undo.stage==='expired'?'Time’s up':'Wrong answer')+(g.undo.delta?' · '+pointsLabel(g.undo.delta):''):'Passed'} · ${available?available+' eligible online':'No eligible teams online'}</p>
+      <div class="bar">${available?act('open',g.blocked.length?'Open for other teams':'Reopen buzzers','bolt','primary big'):''}
+      ${g.blocked.length?act('all',tie?'All finalists':'Everyone again','retry',available?'':'primary big'):''}
       ${next}</div>
       <div class="subbar">${act('retry','Same team again','time','plain')}${g.undo?act('undo','Undo ruling','retry','plain'):''}</div>`;
   } else {
     body=`<div class="signal live">${icon('check')}</div><h1>${activeName}</h1>
       <p>Correct · +${pointsLabel(g.undo.delta)}</p>
-      <div class="bar">${next}</div>${act('undo','Undo ruling','retry','plain foot')}`;
+      <div class="bar">${next}${last&&tied?act('tie','Play tie-break','bolt','light'):''}</div>${act('undo','Undo ruling','retry','plain foot')}`;
   }
   return `<section class="panel stage">
-    <div class="eyebrow">Question ${g.question}</div>
+    <div class="eyebrow">${questionLabel(g.question,s.total,tie)}</div>
+    ${s.total&&!tie?`<progress value="${g.question}" max="${s.total}" aria-label="Quiz progress"></progress>`:''}
     <div class="focus">${body}</div>
     ${summary()}</section>`;
 }
 function renderHost() {
   presence=game.teams.map(t=>Number(connected(t.id))).join('');
   const end=game.stage==='end';
+  const lobby=game.stage==='lobby';
+  setTheme(game.settings);
+  const heading=lobby?'Game lobby':end?'Game over':game.settings.title||'Game master';
   view('host',`<div class="spread heading">
-    <div><h2>${game.stage==='lobby'?'Game lobby':end?'Game over':'Game master'}</h2> ${netLabel()}</div>
+    <div><h2>${safe(heading)}</h2> ${netLabel()}</div>
     <div class="bar">
-      ${end?'':act('invite',formatCode(code),'qr','light codeBtn')}
+      ${end||game.finalists?'':act('invite',lobby?'Invite teams':formatCode(code),'qr','light codeBtn')}
       ${act('stats','Stats','stats','light')}
     </div></div>
     ${net!=='online' && net!=='connecting'?reconnectAdvice():''}
@@ -1134,7 +1662,7 @@ function renderHost() {
 }
 function teamDetails(i) {
   const t=game.teams[i];
-  const removeAllowed=t.id!==game.active?.id && game.stage!=='end';
+  const removeAllowed=t.id!==game.active?.id && game.stage!=='end' && !game.finalists;
   show(t.name,`<div class="bar left">${badge(t.sound)}${act('listen','Test '+sounds[t.sound].label,'sound','light','data-i="'+i+'"')}</div>
     <div class="guide foot">${info(pointsLabel(t.score),t.wins+(t.wins===1?' first buzz':' first buzzes')+' · '+t.right+' correct · '+t.missed+' wrong')}
     ${info('Fastest buzz',reaction(t.best))}</div>
@@ -1145,8 +1673,8 @@ function statistics(){
   show('Game stats',`<div class="scroller"><table><thead><tr><th>Team</th><th>First</th><th>Right</th><th>Wrong</th><th>Best</th><th>Pts</th></tr></thead>
   <tbody>${stats.map(t=>`<tr><td>${safe(t.name)}</td><td>${t.wins}</td><td>${t.right}</td><td>${t.missed}</td><td>${reaction(t.best)}</td><td>${t.score}</td></tr>`).join('')}</tbody></table></div>
   <small>First counts winning buzzes. Best measures time from opening to receipt.</small>
-  <h3>Answer history</h3>${!game.turns.length?'<p>No answers judged yet.</p>':''}
-  ${game.turns.slice().reverse().map(v=>`<div class="log"><strong>Q${v.question} · ${safe(v.name)}</strong><small>${reaction(v.reaction)} · ${v.result} · ${v.delta>0?'+':''}${v.delta}</small></div>`).join('')}`,'stats');
+  <h3>Game history</h3>${!game.turns.length?'<p>No scores yet.</p>':''}
+  ${game.turns.slice().reverse().map(v=>`<div class="log"><strong>${v.question?'Q'+v.question:'Lobby'} · ${safe(v.name)}</strong><small>${v.reaction==null?'':reaction(v.reaction)+' · '}${safe(v.result)} · ${v.delta>0?'+':''}${v.delta}</small></div>`).join('')}`,'stats');
 }
 function updateClock(){
   const clock=$('clock');
@@ -1171,21 +1699,38 @@ function hostAction(action,index){
       }).catch(()=>{showInvite(); $('link').select();});
       return;
     case 'lock':
+      if (g.finalists || g.stage==='end') return;
       g.locked=!g.locked;
       if (modal.open) showInvite();
       toast(g.locked?'New teams locked out':'Joining open');
       break;
-    case 'mute': muted=!muted; if (muted) playing?.stop();else play('bell'); return renderHost();
+    case 'mute': muted=!muted;g.muted=muted;saveGame();if (muted) playing?.stop();else play('bell'); return renderHost();
     case 'stats':return statistics();
     case 'edit':return teamDetails(index);
     case 'listen':return play(t.sound);
-    case 'less':t.score--;break;
-    case 'more':t.score++;break;
+    case 'less':case 'more':
+      if (!t || g.stage==='end') return;
+      changeScore(g,t,action==='less'?-1:1);
+      break;
     case 'remove':
       return confirmChoice('Remove '+t.name+'?','This removes the team and its points from this game.','Remove','remove-'+index);
     case 'start':case 'next':nextQuestion(g);break;
+    case 'tie':
+      if (leaders(g).length<2) return;
+      return confirmChoice('Play a tie-break?','Only teams tied for first can buzz. Award one point for a correct answer. There is no penalty for a miss.','Start tie-break','startTie');
+    case 'startTie':
+      modal.close();
+      if (leaders(g).length<2) return;
+      if (g.stage==='end') g.stage='ready';
+      nextQuestion(g,true);
+      break;
     case 'skip': return confirmChoice('Skip this question?','Move on without awarding points.','Skip','advance');
-    case 'advance':modal.close();nextQuestion(g);break;
+    case 'advance':
+      modal.close();
+      if (!['open','ready'].includes(g.stage)) return;
+      g.turns.push({question:g.question,name:'Question skipped',result:'Skipped',delta:0});
+      nextQuestion(g);
+      break;
     case 'open':case 'all':openBuzzers(g,action==='all');break;
     case 'hold':g.stage='ready';g.ticket='';break;
     case 'wrong':case 'yes':judge(g,action==='yes');break;
@@ -1197,27 +1742,39 @@ function hostAction(action,index){
       }
       clockAction(g,'retry');break;
     case 'pass':
+      g.turns.push({question:g.question,name:teamById(g.active.id).name,result:'Passed',reaction:g.active.reaction,delta:0});
       if (!g.settings.retry) g.blocked.push(g.active.id);
       g.stage='miss';g.undo=null;break;
     case 'undo':undoRuling(g);break;
     case 'pause':case 'extend':clockAction(g,action);break;
     case 'finish':
-      return confirmChoice(g.question?'End this game?':'Close this lobby?',g.question?'Freeze the scores and show the final result.':'Teams will be disconnected.','Confirm','end');
+      return confirmChoice(g.question?'End this game?':'Close this lobby?',g.question?'Send each team its own final score and place.':'Teams will be disconnected.',g.question?'Show results':'Close lobby','end');
     case 'end':
       modal.close();
       g.stage='end';g.ticket='';g.locked=true;g.active=null;g.undo=null;
-      if (!g.question){changed(); setTimeout(goHome,400);return;}
+      if (!g.question){
+        saveGame();
+        for (const id of room.clients.keys()) room.send(id,{type:'closed'});
+        setTimeout(goHome,500);
+        return;
+      }
       break;
     case 'again':
+      return confirmChoice('Play again?','Keep the teams and settings. This will reset scores and history.','Reset scores','reset');
+    case 'reset':
+      modal.close();
       game=newGame(g.settings);
+      game.muted=muted;
       for (const tm of g.teams) joinGame(game,tm.id,tm.name,tm.sound);
       break;
     default:
       if (!action.startsWith('remove-')) return;
       const at=Number(action.slice(7)), member=g.teams[at];
       modal.close();
-      if (!member || g.active?.id===member.id) return;
+      if (!member || g.active?.id===member.id || g.finalists) return;
       g.teams.splice(at,1);
+      g.blocked=g.blocked.filter(id=>id!==member.id);
+      if (g.finalists) g.finalists=g.finalists.filter(id=>id!==member.id);
       seen.delete(member.id);
       room.send(member.id,{type:'removed'});
       break;
@@ -1250,11 +1807,18 @@ async function guestGame(input) {
 }
 function guestMessage(id,data) {
   if (!peerPub) {peerPub=id;save('pin.'+code,id);}
+  if (data.type==='closed' || (data.type==='view' && data.stage==='end' && !data.question)){
+    room.stop();
+    return fatal('The game master has closed this lobby.');
+  }
   if (data.type==='removed' || (data.type==='welcome' && player)) {
     room.stop();
     return fatal('The game master has removed this team.');
   }
-  if (data.type==='welcome') welcome=data;
+  const previousEvent=player?.event||welcome?.event;
+  const event=eventDetails(data.event||previousEvent);
+  setTheme(event);
+  if (data.type==='welcome') welcome={...data,event};
   else if (data.type==='error') {
     nameError=typeof data.error==='string'?data.error:'Please try again.';
     joining=false;
@@ -1265,7 +1829,8 @@ function guestMessage(id,data) {
       clearTimeout(waitForAck);
     }
     if (data.mine && player?.stage==='open' && data.stage==='answer') navigator.vibrate?.([90,40,90]);
-    player={...data, until:Date.now()+Number(data.left||0)};
+    player={...data,event, until:Date.now()+Number(data.left||0)};
+    nameError='';
     joining=false;
   }
   updateGuest();
@@ -1275,6 +1840,7 @@ function joinForm(){
   const blocked=welcome?.ended?'The quiz is over.':welcome?.locked?'Joining is locked. Ask the host to unlock the room.':welcome?.full?'Room full. Ask the host to increase the limit.':'';
   const unavailable=net!=='online' || !welcome || !!blocked || joining;
   const content=`<section class="panel choose">
+    ${eventBanner(welcome?.event)}
     <div class="spread"><h2>Join the game</h2><span class="codeSmall">${formatCode(code)}</span></div>
     <form id="teamForm">
       <label class="stack">Team name
@@ -1298,40 +1864,66 @@ function joinForm(){
 }
 function updateGuest(){
   const sig=JSON.stringify([net,welcome,joining,nameError,pending,player?.stage,player?.question,player?.score,player?.name,
-    player?.mine,player?.blocked,player?.paused,player?.ticket,player?.sound]);
+    player?.mine,player?.blocked,player?.paused,player?.ticket,player?.sound,player?.event,
+    player?.outcome,player?.place,player?.shared,player?.tie,player?.spectator]);
   if (lastScreen===sig) return;
   lastScreen=sig;
   if (!player) return joinForm();
   const p=player;
+  if (p.stage==='end') return showResult(p);
   const open=net==='online' && p.stage==='open' && !!p.ticket && !pending;
   const mine=p.mine && (p.stage==='answer'||p.stage==='expired');
   let label='Wait', note='The host will open your buzzer.', glyph='lock';
   if (net!=='online') {label='Offline';note='Reconnecting to your host…';}
   else if (pending) {label='Sent';note='Checking your buzz…';glyph='bolt';}
-  else if (p.stage==='end'){label='Done';note='Game over. Your final score is '+p.score+'.';glyph='trophy';}
+  else if (p.spectator){label='Wait';note='Only the tied leaders play this question.';glyph='trophy';}
   else if (p.stage==='lobby'){label='Ready';note='You’re in! Waiting for the host.';glyph='check';}
   else if (open){label='BUZZ!';note='Tap as soon as you know it.';glyph='bolt';}
   else if (mine){label=p.stage==='expired'?'Time’s up':'You’re up!';note=p.paused?'Timer paused':p.stage==='expired'?'Waiting for the host’s decision.':'Say your answer out loud.';glyph='mic';}
-  else if (p.stage==='correct'){label=p.mine?'Correct!':'Wait';note=p.mine?'Points updated.':'Question complete.';glyph='check';}
-  else if (p.stage==='miss'){label='Wait';note='The host will decide who goes next.';}
+  else if (p.stage==='correct'){label=p.mine?'Correct!':'Wait';note=p.mine&&Number.isInteger(p.outcome)?'+'+pointsLabel(p.outcome)+' for your team.':'Question complete.';glyph='check';}
+  else if (p.stage==='miss'){
+    const judged=p.mine && Number.isInteger(p.outcome);
+    label=judged?'Missed':p.mine?'Passed':'Wait';
+    note=judged?(p.outcome?pointsLabel(p.outcome)+' this turn.':'No points lost.'):'Waiting for the host to reopen buzzers.';
+    if (p.mine) glyph='close';
+  }
   else if (p.blocked){label='Locked';note='Sit out this attempt.';}
   else if (['answer','expired'].includes(p.stage)){label='Locked';note='Another team got there first.';}
-  const color=open?'armed':mine&&net==='online'?'yourTurn':p.mine&&p.stage==='correct'?'right':'';
+  const color=p.mine&&p.stage==='miss'?'missed':open?'armed':mine&&net==='online'?'yourTurn':p.mine&&p.stage==='correct'?'right':'';
   const showTime=mine&&p.stage==='answer'&&net==='online';
   view('player',`
     <div class="spread identity">
       <div class="group">${badge(p.sound)}<div><h2>${safe(p.name)}</h2><small>${sounds[p.sound].label}</small></div></div>
-      <div class="myPoints">${p.score} <small>pts</small></div>
+      <div class="myPoints">${p.score} <small>${Math.abs(p.score)===1?'pt':'pts'}</small></div>
     </div>
     <div class="pad">
-      <div class="eyebrow">${p.stage==='end'?'Final score':p.question?'Question '+p.question:'Game lobby'}</div>
+      <div class="occasionTitle">${eventBanner(p.event,p.stage!=='lobby')}
+      <div class="eyebrow">${p.question?questionLabel(p.question,p.event.total,p.tie):'Game lobby'}</div></div>
       <button id="buzz" class="puck ${color}" ${open?'':'disabled'}>${icon(glyph)}<span>${label}</span>
         ${showTime?'<span class="clock" id="clock"></span>':''}
       </button>
-      <p role="status">${note}</p>
-      ${net!=='online'?act('reconnect','Reconnect','retry','light'):p.stage==='end'?act('home','Done','','light'):''}
+      <p role="status">${safe(note)}</p>
+      ${net!=='online'?act('reconnect','Reconnect','retry','light'):''}
     </div>`,netLabel());
   updateClock();
+}
+function ordinal(n) {
+  if (n>=11 && n<=13) return n+'th';
+  return n+({1:'st',2:'nd',3:'rd'}[n%10]||'th');
+}
+function showResult(p){
+  const first=p.place===1;
+  const heading=first?(p.shared?'Tied for first!':'You won!'):'Game over';
+  const position=Number.isInteger(p.place)?(p.shared?'Tied for ':'')+ordinal(p.place)+' place · ':'';
+  view('player results',`<section class="panel stage finish">
+    ${eventBanner(p.event)}
+    <div class="medal">${icon(first?'trophy':'flag')}</div>
+    <div class="eyebrow">${safe(p.name)}</div>
+    <h1>${heading}</h1>
+    <p>${position}${pointsLabel(p.score)}</p>
+    ${act('home','Leave game','','light')}
+    <small>Stay here to play again with this team.</small>
+  </section>`,netLabel());
 }
 function buzz(){
   if (pending || !player?.ticket || net!=='online' || !room?.joined) return;
@@ -1353,6 +1945,8 @@ function goHome(){
   location.reload();
 }
 async function boot() {
+  const setup=readSetup(location.hash);
+  if (setup) return introSetup(setup);
   const match=location.hash.match(/^#(join|host)=([\w-]+)$/);
   if (!match) return home();
   if (match[1]==='host') return hostGame(null,match[2]);
@@ -1375,13 +1969,13 @@ document.addEventListener('submit',async e=>{
     guestGame(input).catch(problem);
   }
   if (f.id==='rules') {
-    const opts={retry:data.get('retry')==='yes'};
-    for (const k of ['limit','seconds','cost','points']) opts[k]=Number(data.get(k));
+    const opts=readRules(f);
     if (game && opts.limit<game.teams.length) {
       f.elements.limit.min=game.teams.length; f.reportValidity();return;
     }
     modal.close();
     if (game) {
+      if (opts.retry && !game.settings.retry) game.blocked=[];
       game.settings=opts;
       changed();
       toast('Settings saved');
@@ -1403,6 +1997,13 @@ document.addEventListener('submit',async e=>{
   }
 });
 document.addEventListener('input',e=>{
+  if (e.target.closest('#rules')) {
+    $('setupLink').hidden=true;
+    const f=$('rules');
+    const s=readRules(f);
+    f.querySelector('.scoring summary span').textContent='+'+s.points+' / '+(s.cost?'−'+s.cost:0);
+    f.querySelector('button[data-act=copySetup]').textContent='Copy reusable setup link';
+  }
   if (e.target.id==='name') {
     draft=e.target.value;
     if (nameError) {$('joinError').textContent='';nameError='';}
@@ -1433,6 +2034,12 @@ document.addEventListener('click',e=>{
   if (game) {enableAudio();keepScreenOn();}
   switch(action) {
     case 'sample':sample();break;
+    case 'newYear':history.pushState(null,'','#newyear=2026');introSetup({...partyRules});break;
+    case 'copySetup':copySetup();break;
+    case 'createPreset':
+      b.disabled=true;
+      hostGame({...preset}).catch(problem);
+      break;
     case 'home':goHome();break;
     case 'joinCode':codeEntry();break;
     case 'settings':settings();break;
